@@ -169,10 +169,10 @@ test_help_and_unknown_option() {
 test_download_path() {
   setup
   # A fixture tarball shaped like a GitHub archive: one top-level directory.
-  mkdir -p "$CASE/tar/Softchestrate-v9"
-  make_source "$CASE/tar/Softchestrate-v9"
+  mkdir -p "$CASE/tar/Orchestrate-v9"
+  make_source "$CASE/tar/Orchestrate-v9"
   # COPYFILE_DISABLE stops macOS tar from adding ._ metadata files.
-  COPYFILE_DISABLE=1 tar -czf "$CASE/fixture.tar.gz" -C "$CASE/tar" Softchestrate-v9
+  COPYFILE_DISABLE=1 tar -czf "$CASE/fixture.tar.gz" -C "$CASE/tar" Orchestrate-v9
   # Fake curl: log the URL, copy the tarball to the -o target.
   mkdir "$CASE/bin"
   cat > "$CASE/bin/curl" <<FAKE

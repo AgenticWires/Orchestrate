@@ -1,4 +1,4 @@
-# Softchestrate agent baselines
+# Orchestrate agent baselines
 
 A library of platform-neutral, model-agnostic source definitions for subagents and skills, to be copied or adapted into an agent harness. The directory itself is not a runtime discovery path. These rules apply to the whole tree.
 
@@ -8,16 +8,16 @@ A library of platform-neutral, model-agnostic source definitions for subagents a
 
 Never clone the repository to install. The [README](README.md#installation) owns the commands and the inventory of agents and skills (see its tables). In short:
 
-- Skills: `npx skills add Laragear/Softchestrate` (add `--all -g -y` for everything, globally, without questions).
-- Subagents: `curl -fsSL https://raw.githubusercontent.com/Laragear/Softchestrate/1.x/install-agents.sh | sh`. Read the script before you run it.
-- By hand: copy `agents/` and `skills/`. Copy each skill whole, including its own `references/` and `scripts/`. Do not copy the root `references/`: it is maintainer research.
+- Skills: `npx skills add AgenticWires/Orchestrate` (add `--all -g -y` for everything, globally, without questions).
+- Subagents: `curl -fsSL https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/install-agents.sh | sh`. Read the script before you run it.
+- By hand: copy `agents/` and `skills/`. Copy each skill whole, including its own `references/` and `scripts/`. Do not copy the root `references/`: it is the [SkillsReferences](https://github.com/AgenticWires/SkillsReferences) submodule, maintainer research.
 - Installed copies are replaced on every update. Adapt them under [Adapting into a harness](#adapting-into-a-harness), in the harness's own configuration, never by editing the copies.
 
 ## Layout
 
 - `agents/*.md`: subagent definitions. Frontmatter holds `name`, `description` (used for listing and dispatch, so it carries the call contract) and an optional `complexity`, one of the five words under [The complexity key](#the-complexity-key). The Markdown body is the system prompt. One role per file.
 - `skills/<name>/SKILL.md`: skill definitions. Frontmatter holds `name`, `description` and optional `license`, `compatibility` and `allowed-tools`, with no `metadata` block and no `complexity`. Optional `references/` and `scripts/` inside the skill are loaded on demand. The directory name equals `name`.
-- `references/`: maintainer research on skill and subagent practice. Start at `references/INDEX.md`; the audit checklist is `references/rules.md`. Not copied into harnesses.
+- `references/`: Git submodule of [AgenticWires/SkillsReferences](https://github.com/AgenticWires/SkillsReferences), required for development and tooling (`git clone --recurse-submodules`, or `git submodule update --init`). Start at `references/INDEX.md`; the audit checklist is `references/rules.md`. Not copied into harnesses. Change it in its own repository, then bump the pointer here.
 - Baselines say what to do and when, never where: no model names, providers or harness-specific configuration, tool names or settings.
 
 ## The complexity key

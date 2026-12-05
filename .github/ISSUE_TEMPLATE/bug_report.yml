@@ -37,7 +37,7 @@ body:
       label: Command
       description: The exact command you ran, including options and environment variables.
       render: shell
-      placeholder: npx skills add Laragear/Softchestrate
+      placeholder: npx skills add AgenticWires/Orchestrate
     validations:
       required: true
   - type: textarea

@@ -1,5 +1,5 @@
-# Softchestrate
-[![Latest stable test run](https://github.com/Laragear/Softchestrate/workflows/Tests/badge.svg)](https://github.com/Laragear/Softchestrate/actions)
+# Orchestrate
+[![Latest stable test run](https://github.com/AgenticWires/Orchestrate/workflows/Tests/badge.svg)](https://github.com/AgenticWires/Orchestrate/actions)
 ![Subagents: 11](https://img.shields.io/badge/subagents-11-blue)
 ![Skills: 10](https://img.shields.io/badge/skills-10-blue)
 
@@ -32,7 +32,7 @@ flowchart TD
 
 [![](.github/assets/support.png)](https://github.com/sponsors/DarkGhostHunter)
 
-Your support allows me to keep this package free, up-to-date and maintainable. Alternatively, you can **[spread the word!](http://x.com/share?text=I%20am%20using%20this%20cool%20agent%20library&url=https://github.com%2FLaragear%2FSoftchestrate)**
+Your support allows me to keep this package free, up-to-date and maintainable. Alternatively, you can **[spread the word!](http://x.com/share?text=I%20am%20using%20this%20cool%20agent%20library&url=https://github.com%2FLaragear%2FOrchestrate)**
 
 ## Requirements
 
@@ -47,7 +47,7 @@ Almost all modern harnesses support subagents, skills and MCP tools. If not, che
 You never need to clone this repository. The skills go in with the [skills.sh](https://skills.sh) CLI, which installs them into the discovery path of every agent harness it detects:
 
 ```bash
-npx skills add Laragear/Softchestrate
+npx skills add AgenticWires/Orchestrate
 ```
 
 By default it asks which skills and harnesses to use. Add `--all -y` to install everything without questions, or `-g` to make the skills available across projects. Run the command again to update the installed skills.
@@ -55,7 +55,7 @@ By default it asks which skills and harnesses to use. Add `--all -y` to install 
 The skills CLI only distributes skills, so the subagents go in with a small copy-only script:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Laragear/Softchestrate/1.x/install-agents.sh | sh
+curl -fsSL https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/install-agents.sh | sh
 ```
 
 It copies `agents/` into `~/.agents/agents` and makes the installed files identical to the repository versions on every run. Files that are already equal are left untouched, and anything else in the target directory is never deleted.
@@ -76,20 +76,20 @@ Environment variables: `SOFTCHESTRATE_REF` installs a tag or commit instead of `
 
 Neither installer configures any harness. Skills follow the Agent Skills spec, so a harness that supports it loads them directly, and you tune model and effort at dispatch time as described in [Assigning models](AGENTS.md#assigning-models).
 
-Subagent definitions need translating into whatever the harness records, so ask it to adapt them: "Adapt the Softchestrate subagents in `~/.agents/agents` to this harness, following AGENTS.md." Write the adapted copies to the harness's own discovery paths and leave the files in `~/.agents/agents` as they are.
+Subagent definitions need translating into whatever the harness records, so ask it to adapt them: "Adapt the Orchestrate subagents in `~/.agents/agents` to this harness, following AGENTS.md." Write the adapted copies to the harness's own discovery paths and leave the files in `~/.agents/agents` as they are.
 
-After each update, adapt again the files the installer reports as installed or updated. To use the baselines in a single project only, run `npx skills add Laragear/Softchestrate` inside it, which defaults to a project install, and bring the subagents with `SOFTCHESTRATE_HOME=<project> sh install-agents.sh`.
+After each update, adapt again the files the installer reports as installed or updated. To use the baselines in a single project only, run `npx skills add AgenticWires/Orchestrate` inside it, which defaults to a project install, and bring the subagents with `SOFTCHESTRATE_HOME=<project> sh install-agents.sh`.
 
 ### Letting your agent install it
 
 If your agent can run shell commands, paste this prompt. Replace `<harness>` with the agent's skills.sh name (for example `claude-code`):
 
 ```text
-Install Laragear/Softchestrate globally. Do not clone it.
+Install AgenticWires/Orchestrate globally. Do not clone it.
 
-1. Run: npx skills add Laragear/Softchestrate --skill '*' --agent <harness> -g -y
-2. Download https://raw.githubusercontent.com/Laragear/Softchestrate/1.x/install-agents.sh to a temporary file and read it. Run `sh <file> --dry-run` and show me the report. Wait for my OK, then run `sh <file>`.
-3. Download https://raw.githubusercontent.com/Laragear/Softchestrate/1.x/AGENTS.md and read "Adapting into a harness" and "Assigning models". Adapt the subagents in ~/.agents/agents to this harness and write the copies to its own agent folder. Leave ~/.agents/agents unchanged. Restrict tools on the read-only roles, set no model per definition, and tell me every choice you made.
+1. Run: npx skills add AgenticWires/Orchestrate --skill '*' --agent <harness> -g -y
+2. Download https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/install-agents.sh to a temporary file and read it. Run `sh <file> --dry-run` and show me the report. Wait for my OK, then run `sh <file>`.
+3. Download https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/AGENTS.md and read "Adapting into a harness" and "Assigning models". Adapt the subagents in ~/.agents/agents to this harness and write the copies to its own agent folder. Leave ~/.agents/agents unchanged. Restrict tools on the read-only roles, set no model per definition, and tell me every choice you made.
 4. Report what was installed, where, and anything you could not do.
 ```
 
@@ -135,7 +135,7 @@ The complexity column is a suggestion, as for the agents.
 | `disproving-audit-findings` | judgment | Tests code review and audit findings with reproduction tests and reports which are false positives. |
 | `investigating-with-evidence` | judgment | Runs source-traced investigations that end in a checkable report. |
 | `migrating-schemas` | judgment | Writes reversible schema and data migrations that stay safe on live rows, and never runs them. |
-| `orchestrating-plans` | critical | Softchestrates an approved plan by scheduling phases and gating their returns. |
+| `orchestrating-plans` | critical | Orchestrates an approved plan by scheduling phases and gating their returns. |
 | `planning-implementations` | critical | Creates, revises and resumes technical implementation plans. |
 | `replicating-production-locally` | judgment | Builds a local replica of the decided production architecture so changes can be tested safely. |
 | `upgrading-dependencies` | judgment | Moves one package or framework to a new version, maps its breaking changes to the code and verifies the result. |
@@ -241,11 +241,11 @@ flowchart TD
 
 ## For maintainers
 
-`references/` holds the researched guidance these definitions follow (Agent Skills spec, vendor docs, papers, expert and community notes), with an index at [`references/INDEX.md`](references/INDEX.md) and an audit checklist at [`references/rules.md`](references/rules.md). It is not copied into harnesses. Behavior changes to a baseline are recorded in the commit history.
+`references/` is the [AgenticWires/SkillsReferences](https://github.com/AgenticWires/SkillsReferences) submodule (clone with `--recurse-submodules`). It holds the researched guidance these definitions follow (Agent Skills spec, vendor docs, papers, expert and community notes), with an index at [`references/INDEX.md`](references/INDEX.md) and an audit checklist at [`references/rules.md`](references/rules.md). It is not copied into harnesses. Behavior changes to a baseline are recorded in the commit history.
 
 ## Security
 
-If you discover any security-related issues, please [use the online form](https://github.com/Laragear/Softchestrate/security).
+If you discover any security-related issues, please [use the online form](https://github.com/AgenticWires/Orchestrate/security).
 
 # License
 
