@@ -1,5 +1,5 @@
 # Orchestrate
-[![Latest stable test run](https://github.com/Laragear/Orchestrate/workflows/Tests/badge.svg)](https://github.com/Laragear/Orchestrate/actions)
+[![Latest stable test run](https://github.com/AgenticWires/Orchestrate/workflows/Tests/badge.svg)](https://github.com/AgenticWires/Orchestrate/actions)
 ![Subagents: 11](https://img.shields.io/badge/subagents-11-blue)
 ![Skills: 10](https://img.shields.io/badge/skills-10-blue)
 
@@ -32,7 +32,7 @@ flowchart TD
 
 [![](.github/assets/support.png)](https://github.com/sponsors/DarkGhostHunter)
 
-Your support allows me to keep this package free, up-to-date and maintainable. Alternatively, you can **[spread the word!](http://x.com/share?text=I%20am%20using%20this%20cool%20agent%20library&url=https://github.com%2FLaragear%2FOrchestrate)**
+Your support allows me to keep this package free, up-to-date and maintainable. Alternatively, you can **[spread the word!](http://x.com/share?text=I%20am%20using%20this%20cool%20agent%20library&url=https://github.com%2FAgenticWires%2FOrchestrate)**
 
 ## Requirements
 
@@ -47,7 +47,7 @@ Almost all modern harnesses support subagents, skills and MCP tools. If not, che
 You never need to clone this repository. The skills go in with the [skills.sh](https://skills.sh) CLI, which installs them into the discovery path of every agent harness it detects:
 
 ```bash
-npx skills add Laragear/Orchestrate
+npx skills add AgenticWires/Orchestrate
 ```
 
 By default it asks which skills and harnesses to use. Add `--all -y` to install everything without questions, or `-g` to make the skills available across projects. Run the command again to update the installed skills.
@@ -55,7 +55,7 @@ By default it asks which skills and harnesses to use. Add `--all -y` to install 
 The skills CLI only distributes skills, so the subagents go in with a small copy-only script:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Laragear/Orchestrate/1.x/install-agents.sh | sh
+curl -fsSL https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/install-agents.sh | sh
 ```
 
 It copies `agents/` into `~/.agents/agents` and makes the installed files identical to the repository versions on every run. Files that are already equal are left untouched, and anything else in the target directory is never deleted.
@@ -78,18 +78,18 @@ Neither installer configures any harness. Skills follow the Agent Skills spec, s
 
 Subagent definitions need translating into whatever the harness records, so ask it to adapt them: "Adapt the Orchestrate subagents in `~/.agents/agents` to this harness, following AGENTS.md." Write the adapted copies to the harness's own discovery paths and leave the files in `~/.agents/agents` as they are.
 
-After each update, adapt again the files the installer reports as installed or updated. To use the baselines in a single project only, run `npx skills add Laragear/Orchestrate` inside it, which defaults to a project install, and bring the subagents with `Orchestrate_HOME=<project> sh install-agents.sh`.
+After each update, adapt again the files the installer reports as installed or updated. To use the baselines in a single project only, run `npx skills add AgenticWires/Orchestrate` inside it, which defaults to a project install, and bring the subagents with `Orchestrate_HOME=<project> sh install-agents.sh`.
 
 ### Letting your agent install it
 
 If your agent can run shell commands, paste this prompt. Replace `<harness>` with the agent's skills.sh name (for example `claude-code`):
 
 ```text
-Install Laragear/Orchestrate globally. Do not clone it.
+Install AgenticWires/Orchestrate globally. Do not clone it.
 
-1. Run: npx skills add Laragear/Orchestrate --skill '*' --agent <harness> -g -y
-2. Download https://raw.githubusercontent.com/Laragear/Orchestrate/1.x/install-agents.sh to a temporary file and read it. Run `sh <file> --dry-run` and show me the report. Wait for my OK, then run `sh <file>`.
-3. Download https://raw.githubusercontent.com/Laragear/Orchestrate/1.x/AGENTS.md and read "Adapting into a harness" and "Assigning models". Adapt the subagents in ~/.agents/agents to this harness and write the copies to its own agent folder. Leave ~/.agents/agents unchanged. Restrict tools on the read-only roles, set no model per definition, and tell me every choice you made.
+1. Run: npx skills add AgenticWires/Orchestrate --skill '*' --agent <harness> -g -y
+2. Download https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/install-agents.sh to a temporary file and read it. Run `sh <file> --dry-run` and show me the report. Wait for my OK, then run `sh <file>`.
+3. Download https://raw.githubusercontent.com/AgenticWires/Orchestrate/1.x/AGENTS.md and read "Adapting into a harness" and "Assigning models". Adapt the subagents in ~/.agents/agents to this harness and write the copies to its own agent folder. Leave ~/.agents/agents unchanged. Restrict tools on the read-only roles, set no model per definition, and tell me every choice you made.
 4. Report what was installed, where, and anything you could not do.
 ```
 
@@ -245,7 +245,7 @@ flowchart TD
 
 ## Security
 
-If you discover any security-related issues, please [use the online form](https://github.com/Laragear/Orchestrate/security).
+If you discover any security-related issues, please [use the online form](https://github.com/AgenticWires/Orchestrate/security).
 
 # License
 
