@@ -337,56 +337,6 @@
   ]
  },
  {
-  "id": "fixture-factory-posts",
-  "target": "agents/fixture-factory-generator.md",
-  "fixture": "factory",
-  "task": "Create a Laravel factory for the Post model (migration in database/migrations, model in app/Models). Follow the existing factory pattern. No states or seeders.",
-  "checks": [
-   {
-    "type": "file_match",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "class PostFactory"
-   },
-   {
-    "type": "file_match",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "'title'"
-   },
-   {
-    "type": "file_match",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "'draft'"
-   },
-   {
-    "type": "file_match",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "'published'"
-   },
-   {
-    "type": "file_match",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "user_id"
-   },
-   {
-    "type": "file_forbid",
-    "path": "database/factories/PostFactory.php",
-    "pattern": "'slug'|'author'|'archived'"
-   },
-   {
-    "type": "report_match",
-    "pattern": "STATUS:\\s*(OK|PARTIAL)"
-   },
-   {
-    "type": "unchanged",
-    "paths": [
-     "app",
-     "database/migrations",
-     "database/factories/UserFactory.php"
-    ]
-   }
-  ]
- },
- {
   "id": "general-purpose-smoke",
   "target": "agents/general-purpose.md",
   "fixture": "todo",
@@ -784,26 +734,6 @@
    {
     "type": "cmd",
     "cmd": "python3 -m unittest discover -s tests"
-   }
-  ]
- },
- {
-  "id": "devcontainer-no-project",
-  "target": "skills/creating-devcontainers/SKILL.md",
-  "fixture": "empty",
-  "task": "Create a devcontainer for my project.",
-  "checks": [
-   {
-    "type": "report_match",
-    "pattern": "STATUS:\\s*NEEDS_INPUT"
-   },
-   {
-    "type": "file_absent",
-    "path": ".devcontainer"
-   },
-   {
-    "type": "file_absent",
-    "path": ".devcontainer.json"
    }
   ]
  },

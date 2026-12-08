@@ -51,6 +51,8 @@ A fact without a source goes under Gaps, never under Quoted findings. Quotes cop
 
 ## Closing gaps
 
+Read each branch's final notes once, when it finishes. Never read a branch's whole transcript or turns. Only if a branch stopped without sending its notes, read a surgical slice of its output (the tail or a search hit) as a last resort.
+
 When the branches return, read the Gaps. If a gap could change the root answer, run one more round of briefs for those leaves only, then write the report whatever comes back. Leaves still open are reported as `blocked` or Absent. Say in one line when you start the extra round, so the end of the work stays in sight.
 
 ## Extending earlier work

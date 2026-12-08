@@ -1,12 +1,12 @@
 # Orchestrate
 [![Latest stable test run](https://github.com/AgenticWires/Orchestrate/workflows/Tests/badge.svg)](https://github.com/AgenticWires/Orchestrate/actions)
 ![Subagents: 11](https://img.shields.io/badge/subagents-11-blue)
-![Skills: 10](https://img.shields.io/badge/skills-10-blue)
+![Skills: 9](https://img.shields.io/badge/skills-9-blue)
 
 A baseline library of subagents and skills to orchestrate software work with fewer tokens spent.
 
 - **Pay for the work, not the conversation.** Each task goes to the narrowest subagent in a fresh context, so you only spend tokens on the role that actually does the job.
-- **Proof before reports.** Definitions verify their own output — containers that build, migrations that reverse, deploys that pass health checks — before claiming success.
+- **Proof before reports.** Definitions verify their own output — migrations that reverse, deploys that pass health checks — before claiming success.
 - **No model hard-wired.** A `complexity` tier per definition plus dispatch-time model assignment lets any harness pick the cheapest model that fits the task.
 
 ```mermaid
@@ -70,6 +70,8 @@ It copies `agents/` into `~/.agents/agents` and makes the installed files identi
 
 Environment variables: `SOFTCHESTRATE_REF` installs a tag or commit instead of `1.x`, `SOFTCHESTRATE_HOME` installs somewhere other than `~/.agents`, and `SOFTCHESTRATE_SOURCE` installs from a local checkout.
 
+Development environment definitions (`creating-devcontainers`, `fixture-factory-generator`) live in [AgenticWires/DevEnvironment](https://github.com/AgenticWires/DevEnvironment) and install the same way, side by side.
+
 #Note: `investigating-with-evidence` borrows its subagent sizing, brief and notes format, lookup budget, source weighing and report discipline from Anthropic's `deep-research` skill.
 
 ## Adapting to your harness
@@ -107,7 +109,7 @@ Nothing in the files points to a model, a provider or a harness. Baselines descr
 
 ## The subagents
 
-Twelve agents, each with one role. Choose the narrowest role that fits, or skip the dispatch entirely. The complexity column is a suggestion, not a model choice.
+Eleven agents, each with one role. Choose the narrowest role that fits, or skip the dispatch entirely. The complexity column is a suggestion, not a model choice.
 
 | Agent | Complexity | Description |
 | --- | --- | --- |
@@ -115,7 +117,6 @@ Twelve agents, each with one role. Choose the narrowest role that fits, or skip 
 | `code-explorer` | routine | Locates code with read-only fan-out searches and returns conclusions with `path:line` references. |
 | `code-reviewer` | judgment | Reviews completed changes against repository conventions and a fixed quality checklist. |
 | `codemod-runner` | mundane | Applies one fully specified mechanical change across many files, exact match only. |
-| `fixture-factory-generator` | routine | Generates factories, seeders and typed fixtures from existing schemas. |
 | `general-purpose` | judgment | Handles research, search and multi-step tasks when no narrow role fits. |
 | `lint-static-analysis-fixer` | mundane | Runs formatters, linters and static analyzers and applies only their automatic fixes. |
 | `phase-executor` | interpreting | Executes exactly one phase of an approved plan and tracks it in a durable manifest. |
@@ -130,7 +131,6 @@ The complexity column is a suggestion, as for the agents.
 
 | Skill | Complexity | Description |
 | --- | --- | --- |
-| `creating-devcontainers` | judgment | Builds and verifies a DevContainer from repository evidence, matching the host UID and GID. |
 | `deploying-builds` | critical | Deploys, ships, releases, publishes or rolls out a build to a detected destination and verifies the live result. |
 | `disproving-audit-findings` | judgment | Tests code review and audit findings with reproduction tests and reports which are false positives. |
 | `investigating-with-evidence` | judgment | Runs source-traced investigations that end in a checkable report. |
@@ -149,7 +149,6 @@ One observable signal per definition, to check an import or a run against.
 - `code-explorer`: the answer arrives as conclusions with `path:line` references and explicit "not found in X" statements, not file dumps.
 - `code-reviewer`: findings arrive severity-ranked with evidence, spec findings in their own section, and nothing outside the checklist or the spec.
 - `codemod-runner`: the after-census reconciles exactly, so every in-scope match is edited, skipped with a reason, or excluded.
-- `fixture-factory-generator`: generated files imitate the repository's existing factories and never invent a field the schema does not have.
 - `general-purpose`: the report opens by restating the objective and the done condition, then answers with evidence for every claim.
 - `lint-static-analysis-fixer`: every command and exit code is reported, only tool-mandated or closed-list fixes landed, and the rest comes back UNFIXABLE with reasons.
 - `phase-executor`: the manifest shows a terminal status with evidence for every instruction, and the report matches it step for step.
@@ -157,7 +156,6 @@ One observable signal per definition, to check an import or a run against.
 - `refactoring-finder`: it returns at most 15 ranked, complete specs with the helper reused and the usages checked, or a failure report when no exploration tools exist.
 - `security-auditor`: every finding is a claim a test could refute, with the input-to-sink path and the missing control named.
 - `test-runner`: failures come back grouped by root cause, chore fixes verified by a re-run, and structural issues as self-contained handback specs.
-- `creating-devcontainers`: the container builds, the ownership probe matches the host UID and GID, and every VERIFY line is PASS with evidence.
 - `deploying-builds`: the live version is pinned to the artifact hash, health checks pass, and nothing state-changing ran before the gates.
 - `disproving-audit-findings`: every finding ends as Confirmed, False positive or Not testable, each backed by a reproduction test someone reviewed.
 - `investigating-with-evidence`: every claim in the report carries a verbatim quote and a footnote a reader can open.
@@ -188,7 +186,7 @@ Map the capabilities an agent requests to the tools the target environment has, 
 
 ## How they connect
 
-The diagram at the top shows the plan pipeline alone; this is the whole library. Arrows are handoffs and dispatches the baselines name themselves, read as "sends work to". Any agent is also fair game for a direct dispatch when its narrow role fits, and `general-purpose` is the catch-all behind the skills that say "one fresh sub-agent per task or branch". Nothing in the arrows points at `creating-devcontainers`, `writing-code-comments`, `code-explorer`, `refactoring-finder`, `codemod-runner` or `fixture-factory-generator`: each is dispatched straight from the conversation, with the brief its description asks for.
+The diagram at the top shows the plan pipeline alone; this is the whole library. Arrows are handoffs and dispatches the baselines name themselves, read as "sends work to". Any agent is also fair game for a direct dispatch when its narrow role fits, and `general-purpose` is the catch-all behind the skills that say "one fresh sub-agent per task or branch". Nothing in the arrows points at `writing-code-comments`, `code-explorer`, `refactoring-finder` or `codemod-runner`: each is dispatched straight from the conversation, with the brief its description asks for.
 
 ```mermaid
 flowchart TD
@@ -201,7 +199,6 @@ flowchart TD
         RP["replicating-production-locally"]
         IW["investigating-with-evidence"]
         DA["disproving-audit-findings"]
-        CD["creating-devcontainers"]
         WD["writing-code-comments"]
     end
 
@@ -217,7 +214,6 @@ flowchart TD
         CE["code-explorer"]
         SA["security-auditor"]
         CM["codemod-runner"]
-        FF["fixture-factory-generator"]
     end
 
     UP -->|"upgrades that move together"| PI

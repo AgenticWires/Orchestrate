@@ -65,6 +65,8 @@ One task per dispatch, each starting from a fresh context window. Each brief is 
 | Ship | Use only the plan's channel, in the plan's order | The only place state changes |
 | Verify | Run the plan's checks and return evidence | Read-only; a separate dispatch with clean context from Ship |
 
+Read each sub-agent's final report once it finishes. Never read its whole transcript or turns; only when it stopped without sending a report, read a surgical slice (the tail or a search hit), never the whole log.
+
 The shipper never verifies its own work. Without a way to dispatch sub-agents (or when depth limits hide it), run the tasks yourself, one at a time, under the same gates; mark verification `self-verified`, cap STATUS at `PARTIAL` and ask the user to confirm.
 
 ## Phase 4: verify

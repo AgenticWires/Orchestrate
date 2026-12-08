@@ -17,7 +17,7 @@ Never clone the repository to install. The [README](README.md#installation) owns
 
 - `agents/*.md`: subagent definitions. Frontmatter holds `name`, `description` (used for listing and dispatch, so it carries the call contract) and an optional `complexity`, one of the five words under [The complexity key](#the-complexity-key). The Markdown body is the system prompt. One role per file.
 - `skills/<name>/SKILL.md`: skill definitions. Frontmatter holds `name`, `description` and optional `license`, `compatibility` and `allowed-tools`, with no `metadata` block and no `complexity`. Optional `references/` and `scripts/` inside the skill are loaded on demand. The directory name equals `name`.
-- `references/`: Git submodule of [AgenticWires/SkillsReferences](https://github.com/AgenticWires/SkillsReferences), required for development and tooling (`git clone --recurse-submodules`, or `git submodule update --init`). Start at `references/INDEX.md`; the audit checklist is `references/rules.md`. Not copied into harnesses. Change it in its own repository, then bump the pointer here.
+- `references/`: Git submodule of [AgenticWires/SkillsReferences](https://github.com/AgenticWires/SkillsReferences), required for development and tooling (`git clone --recurse-submodules`, or `git submodule update --init`). Start at `references/INDEX.md`; the audit checklist is `references/rules.md`. **Before you create or modify any skill, read `references/INDEX.md` and follow it to the relevant files.** Not copied into harnesses. Change it in its own repository, then bump the pointer here.
 - Baselines say what to do and when, never where: no model names, providers or harness-specific configuration, tool names or settings.
 
 ## The complexity key
