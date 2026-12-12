@@ -132,6 +132,13 @@ Scale detail to the work and omit irrelevant sections, but keep goal, scope, pha
 - execution authorization: {what the user authorized; approval conditions}
 - series / group / order / depends on plans: {series plans only}
 
+## Review focus
+{For the person who approves the plan. At most 180 words. In this order:
+- Decided without asking you: each decision the planner took that the user did not state, one short sentence each.
+- Not verified: each assumption, one short sentence with what breaks.
+- Not doing: each out-of-scope item, a few words each.
+- This block lists what the plan says, not what it leaves out. Check the acceptance criteria against your request.}
+
 ## Goal and acceptance criteria
 {Two or three plain sentences: what changes and why. Then numbered outcomes AC1, AC2, ... that anyone can observe, covering every requirement. Series plan: the original item IDs covered.}
 
@@ -185,6 +192,7 @@ Writing rules. The readers are an executor with no chat history and nobody to as
 - Name things: path, symbol, command, expected output. Do not write "as needed", "appropriate", "etc." or "similar".
 - Use one word per concept. Explain a project term in the sentence where it first appears. Prefer a short nickname to an acronym, and avoid strings of more than three nouns.
 - Give each reason once, in one clause beside the decision it explains. State each fact once and refer to it by section name.
+- `Review focus` is the one exception: it repeats, in plain words, items owned by `Scope and constraints` and `Evidence and assumptions`, because a person who reads only the start of a long plan otherwise misses them. Write it without file paths or code identifiers, except commands the person types. Keep its last bullet word for word. Omit the section when everything before the first phase fits in about 500 words.
 - Put a condition before its instruction ("If the table exists, skip step 3").
 - Use numbered lists for ordered steps and bullets for the rest. Use a table only to compare items on the same attributes.
 - Cut filler, hedging and restated headings. Never cut a fact that changes what the executor does.
@@ -194,6 +202,6 @@ Rollup statuses: `pending`, `executing`, `waiting`, `failed`, `completed`, `skip
 
 ## Readiness and delivery
 
-Mark the plan ready only when: every requirement maps to a phase and an acceptance check; for a series, every original item is in exactly one plan and plan dependencies are acyclic; phase dependencies are acyclic with prerequisites and shared interfaces explicit; existing facts are evidenced and proposals labeled; the testing decisions cover every phase with observable behavior, each at a named seam; each phase fills every brief field, with one action per instruction, a check and a runner for every acceptance criterion, and every install, migration or version-control command listed under `PARENT ACTIONS`; no blocker hides as an assumption; an executor can understand the whole request from the plan and its accessible artifacts.
+Mark the plan ready only when: every requirement maps to a phase and an acceptance check; for a series, every original item is in exactly one plan and plan dependencies are acyclic; phase dependencies are acyclic with prerequisites and shared interfaces explicit; existing facts are evidenced and proposals labeled; the testing decisions cover every phase with observable behavior, each at a named seam; each phase fills every brief field, with one action per instruction, a check and a runner for every acceptance criterion, and every install, migration or version-control command listed under `PARENT ACTIONS`; no blocker hides as an assumption; `Review focus`, when present, lists every decision the user did not state, every assumption and every out-of-scope item; an executor can understand the whole request from the plan and its accessible artifacts.
 
-Summarize the approach, phase order (and plan order), material assumptions and blockers, and saved paths. Planning-only work stops there. For authorized execution continue with `orchestrating-plans`, one plan at a time.
+Open the summary with the `Review focus` items, then give the approach, phase order (and plan order), blockers and saved paths. Planning-only work stops there. For authorized execution continue with `orchestrating-plans`, one plan at a time.
