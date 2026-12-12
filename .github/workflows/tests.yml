@@ -21,6 +21,11 @@ jobs:
         shell: bash                         # Git Bash on Windows, so `sh` and the POSIX tools exist.
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true                  # Initialize references/ (the SkillsReferences submodule).
+
+      - name: Update references to the latest commit
+        run: git submodule update --remote references  # Tracks main, not the recorded pin.
 
       - uses: actions/setup-node@v4
         with:
