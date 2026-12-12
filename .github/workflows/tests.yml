@@ -22,7 +22,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true                  # references/ is the SkillsReferences submodule.
+          submodules: true                  # Initialize references/ (the SkillsReferences submodule).
+
+      - name: Update references to the latest commit
+        run: git submodule update --remote references  # Tracks main, not the recorded pin.
 
       - uses: actions/setup-node@v4
         with:
