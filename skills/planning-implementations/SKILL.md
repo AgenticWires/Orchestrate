@@ -37,9 +37,9 @@ Ground the plan in the user's intent before grounding it in the repository. Work
 - Facts are yours: anything the repository, tools or sources can settle, investigate and cite; never ask the user for it. An investigation still running is an unsettled prerequisite: only the questions downstream of it wait.
 - Decisions are the user's: scope, trade-offs, costly or irreversible choices. Put each to the user with a recommendation, worded so agreeing takes one word.
 - Skip any question whose answer would change nothing.
-- Unattended or dispatched: take the most reasonable reading and record it as an assumption in the plan's Evidence and assumptions section, with what breaks if it is wrong.
+- Unattended or dispatched: take the most reasonable reading and record it as an assumption under the plan's `Assumptions and evidence`, with what breaks if it is wrong.
 
-The interview ends when the frontier is empty: nothing left that could change the goal, scope or approach. Record each settled decision under "Decisions and conventions" with its reason. Rounds interleave with grounding: investigate facts for the next round while waiting.
+The interview ends when the frontier is empty: nothing left that could change the goal, scope or approach. Record each settled decision under "Decisions and conventions" with its origin: the user, a repository rule, or the planner. Rounds interleave with grounding: investigate facts for the next round while waiting.
 
 ## Ground the plan
 
@@ -94,7 +94,7 @@ Write the stub in `.agents/plans/aside/{aside-id}.md` with this template, saved 
 2. Check for duplicates. Compare the stub with every plan in `pending/`, `executing/`, `blocked/` and `completed/`, and with the other asides. If a plan already covers the work, delete the stub and tell the user which plan covers it. If another aside overlaps, ask the user before merging the two; a merged stub keeps the older ID.
 3. Tell the user which aside the plan derives from, before grounding starts.
 4. Treat the stub as a request. Its known facts may be stale, so ground the plan again and interview on its open decisions.
-5. Write the full plan to `pending/` as usual, and record the source aside ID under "Scope and constraints".
+5. Write the full plan to `pending/` as usual, and record the source aside ID under "Scope".
 6. After the plan is saved and its `cmp` check passes, read the aside file, delete it, and tell the user the aside was removed and which plan replaced it.
 
 ## Choose and bound the approach
@@ -105,7 +105,7 @@ Keep changes traceable to the request: no adjacent cleanup, speculative abstract
 
 Define the interfaces between phases before splitting ownership. Order phases by real dependencies, preferring independently verifiable outcomes over fixed technical layers. Parallel work needs satisfied dependencies and compatible write scopes and shared resources.
 
-Decide where each phase's behavior is verified before writing phases. A seam is the public boundary a test crosses: an interface, route, CLI command or queue. Prefer an existing seam to a new one, and the highest seam that reaches the behavior; proposing a new seam is a design decision for the Interview, not a quiet one. Record the choices as testing decisions in the plan: the seam per phase and what a test there asserts (observable behavior, never internals).
+Decide where each phase's behavior is verified before writing phases. A seam is the public boundary a test crosses: an interface, route, CLI command or queue. Prefer an existing seam to a new one, and the highest seam that reaches the behavior; proposing a new seam is a design decision for the Interview, not a quiet one. Record the choices as testing decisions in the plan, one line per phase: the seam and what a test there asserts (observable behavior, never internals).
 
 ## Write the durable plan
 
@@ -118,11 +118,38 @@ Use a descriptive kebab-case ID, adding a suffix only to avoid a collision. Revi
 
 Save before presenting or dispatching. Draft the plan once as Markdown in a scratch file (the session scratchpad, not the repository), then copy it to the target path with a file-copy tool or `cp`: `cp -n` for a new plan ID so an existing plan is never overwritten, plain `cp` for a revision of the same ID. Confirm the copy with `cmp` against the draft. Write the target with a write tool only as a last resort, when no copy tool or `cp` is available or the copy fails; never re-output a plan that is already saved. If writes are unavailable, deliver the full Markdown inline, name the intended path and say persistence is unavailable. A native planning tool may mirror the file; the Markdown is canonical.
 
-Scale detail to the work and omit irrelevant sections, but keep goal, scope, phases, checks and readiness explicit. The orchestrator sends the whole plan with every phase dispatch, so each line is paid once per phase: keep a line only if the executor would get something wrong without it. Rules for the prose follow the template.
+Scale detail to the work, but keep goal, scope, phases, checks and readiness explicit. The orchestrator sends the whole plan with every phase dispatch, so each line is paid once per phase: keep a line only if a reader would get something wrong without it. Leave out a section or field that has nothing to say; do not write "none".
+
+The plan runs from general to specific, so a person who stops reading at any point has the widest picture the text so far can give. Everything above the marker line is for the person who approves the plan; everything below it is the executor's reference. Rules for the prose follow the template.
 
 ```markdown
 # Plan: {title}
 
+## Summary
+{At most 40 words, in plain language, with no file paths or code identifiers: what changes for the user, and in how many phases.}
+
+## Review focus
+{For the person who approves the plan. At most 120 words, as exactly these four bullets in this order. Separate the items inside a bullet with semicolons; an item has at most 12 words and no reason.
+- Decided without asking you: each decision the planner took that the user did not state.
+- Not verified: each assumption, with what breaks in parentheses.
+- Not doing: each out-of-scope item.
+- This block lists what the plan says, not what it leaves out. Check the acceptance criteria against your request.}
+
+## Goal and acceptance criteria
+{Two or three plain sentences: what changes and why. Then numbered outcomes AC1, AC2, ... that anyone can observe, covering every requirement. Series plan: the original item IDs covered.}
+
+## Scope
+- In scope:
+- Out of scope:
+- Other groups: {series plans only: what belongs to them}
+
+## Phases
+| Phase | Delivers | Depends on | Status | Run notes |
+| --- | --- | --- | --- | --- |
+
+Reference for the executor starts here.
+
+## Plan record
 - id: {plan-id}
 - revision: {integer}
 - workspace: {project root or intended workspace}
@@ -132,59 +159,60 @@ Scale detail to the work and omit irrelevant sections, but keep goal, scope, pha
 - execution authorization: {what the user authorized; approval conditions}
 - series / group / order / depends on plans: {series plans only}
 
-## Goal and acceptance criteria
-{Two or three plain sentences: what changes and why. Then numbered outcomes AC1, AC2, ... that anyone can observe, covering every requirement. Series plan: the original item IDs covered.}
+## Decisions and conventions
+{Numbered D1, D2, ...: `decision; origin` (user, repository rule, or planner). Then "All phases:" with each rule that would otherwise repeat in every phase (the same parent actions, acceptance checks, out-of-scope paths or preconditions).}
 
-## Scope and constraints
-- In scope:
-- Out of scope:
-- Decisions and conventions: {user decisions and repository rules, each with its reason in one clause}
-- Other groups: {series plans only: what belongs to them}
-
-## Evidence and assumptions
-- Verified: {fact, with path, symbol, version or doc}
-- Proposed: {paths and symbols that do not exist yet}
-- Assumed: {each assumption, and what breaks if it is wrong}
+## Assumptions and evidence
+- Assumed: {AS1, AS2, ...: each assumption, and what breaks if it is wrong}
 - Blocked: {blocker, and who resolves it}
+- Verified: {only a fact that an instruction, contract or check depends on and that the executor cannot see in the files it edits, with path, symbol, version or doc}
 
-## Approach and contracts
-{The design in a few sentences, with the reason for each material choice. Then every contract used by more than one phase, written once and verbatim in code blocks: signatures, schemas, names, errors, invariants, including contracts consumed from or provided to other plans.}
+## Contracts
+{The design in a few sentences. Then every contract used by more than one phase, written once and verbatim in code blocks: the signature, schema or name, then one line per observable behavior and safety property (exact formats, messages, key names, error types, edge cases, invariants). Include contracts consumed from or provided to other plans.}
 
 ## Testing decisions
-{The seam each phase is verified at and what a test there asserts; how new seams were confirmed.}
-
-## Phase rollup
-| Phase | Depends on | Status | Run notes (executor, revision, evidence, blockers) |
-| --- | --- | --- | --- |
+{One line per phase: the seam and what a test there asserts.}
 
 ## Phase {N}: {deliverable}
-- GOAL: {the outcome in one or two sentences}
-- ACCEPTANCE CRITERIA: {each: the AC it serves, the check (command and working directory, or manual steps), the expected result, and who runs it: executor or parent}
-- PRECONDITIONS: {checkable claims about the repository}
+- GOAL: {the deliverable in one sentence}
+- ACCEPTANCE CRITERIA: {one line each: `command, from its working directory -> expected result (executor or parent; the AC it serves)`; a manual check as its steps}
+- PRECONDITIONS: {checkable claims about existing code this phase relies on}
 - FILES IN SCOPE: {exact allow-list of existing and proposed paths, with symbols where they narrow the edit}
-- PINNED CONTRACTS: {names of shared contracts ("Approach: UserDto"); contracts only this phase uses, in full}
-- INSTRUCTIONS: {numbered, one action each; mark a step "not repeatable" if running it twice would do harm}
+- PINNED CONTRACTS: {names of shared contracts ("Contracts: UserDto"); contracts only this phase uses, in full}
+- INSTRUCTIONS: {numbered, one command of at most 15 words each; mark a step "not repeatable" if running it twice would do harm}
 - EXEMPLARS: {existing files whose style to follow}
 - OUT OF SCOPE: {nearby things this phase must not touch}
 - PARENT ACTIONS: {commands only the parent may run (installs, migrations, version control) and when}
 - RISKS AND RECOVERY: {what can go wrong and how to undo it}
 
 ## Integration and completion
-{Cross-phase checks against the original goal; rollout and rollback if relevant.}
+{Only a cross-phase check, rollout or rollback that no phase owns.}
 
 ## Changes to the plan
 {Revision, reason, affected phases.}
 ```
 
-The first eight phase labels are the fields of the phase brief that `orchestrating-plans` sends, so keep the names exact and let the orchestrator copy the text without rewording. `PARENT ACTIONS` and `RISKS AND RECOVERY` are for the orchestrator and are not sent. Any `PINNED CONTRACTS` entry that names a shared contract is copied in full into the brief.
+The first eight phase labels are the fields of the phase brief that `orchestrating-plans` sends, so keep the names exact and let the orchestrator copy the text without rewording. `PARENT ACTIONS` and `RISKS AND RECOVERY` are for the orchestrator and are not sent. Any `PINNED CONTRACTS` entry that names a shared contract is copied in full into the brief. Every phase keeps `GOAL`, `ACCEPTANCE CRITERIA`, `FILES IN SCOPE` and `INSTRUCTIONS`; the executor rejects a phase without them.
 
-Writing rules. The readers are an executor with no chat history and nobody to ask, and a person who approves the plan in one pass.
+Size rules. A plan grows by repetition and by detail no reader needs; the contract is the one part that must stay complete.
+- State each fact once, in the section that owns it. Elsewhere refer to it by ID or name (AC2, D3, "Contracts: UserDto"). A phase never restates a contract, a decision or a top-level acceptance criterion.
+- A contract carries every behavior the result must show. If a behavior or safety property would appear only in an instruction or a risk, move it into the contract as one line. A contract with one line per function is too thin: the executor guesses the formats, messages and key names it does not state.
+- Instructions say what to produce, not how. For a new file write one instruction per file ("Create X implementing <contract>", "Add tests for <contract> in Y"). For an edit to existing code, name the symbol and the change, and state what must stay the same as a contract line or an acceptance check.
+- An instruction never lists test cases or implementation steps. Each contract line is a test case, and the executor chooses how to build it. An instruction over 15 words is carrying a behavior that belongs in the contract: move it there.
+- A phase that creates files from contracts fits in about 100 words, and a phase that edits existing code in about 150. Past that, look for a restated contract, a listed test case, a how-to step or a field with nothing new to say.
+- `PRECONDITIONS` never repeat the dependencies in the `Phases` table. `OUT OF SCOPE` names only a path the executor would plausibly touch; a path every phase must leave alone goes once under "All phases".
+- `Verified` is not a record of the investigation, and never describes a file in a phase's `FILES IN SCOPE`: the executor reads those files. Most plans need fewer than five entries, each one sentence. A testing decision is one line of at most 20 words.
+- A contract holds its behavior lines and nothing else: no summary sentence, no reason, no restated decision. An acceptance check that every phase shares is written once under "All phases".
+- Give a reason only where a reader could undo the decision by improving it, or where the person must judge it. Put it in one clause beside the decision.
+- Omit `PRECONDITIONS` that only say a new file does not exist, `EXEMPLARS` when the files are new and the contract shows the style, and `RISKS AND RECOVERY` when recovery is only deleting the new files.
+
+Writing rules. The readers are an executor with no chat history and nobody to ask, and a person who approves the plan and may read only its start.
 - Put every decision the executor needs in the plan. If a colleague with no context would ask a question, answer it there.
 - Open each section with its conclusion. Put hard stops before routine detail.
-- Write one idea per sentence, in the active voice and present tense. Write steps as commands ("Add X to Y") with their articles and verbs. Fragments belong only in table cells and labels.
+- Write one idea per sentence, in the active voice and present tense. Write steps as commands ("Add X to Y") with their articles and verbs. Fragments belong only in table cells, labels, decisions and acceptance checks.
 - Name things: path, symbol, command, expected output. Do not write "as needed", "appropriate", "etc." or "similar".
 - Use one word per concept. Explain a project term in the sentence where it first appears. Prefer a short nickname to an acronym, and avoid strings of more than three nouns.
-- Give each reason once, in one clause beside the decision it explains. State each fact once and refer to it by section name.
+- `Summary` and `Review focus` are the one allowed repetition: they repeat, in plain words, items owned by `Scope`, `Decisions and conventions` and `Assumptions and evidence`, because a person who reads only the start of a plan otherwise misses them. Write both without file paths or code identifiers, except commands the person types. Keep the last bullet of `Review focus` word for word. Keep `Summary` within its 40 words and `Review focus` within its four bullets: a person who reads only the first 150 words must still reach the assumptions, and a label repeated per item or a reason beside a decision pushes them out.
 - Put a condition before its instruction ("If the table exists, skip step 3").
 - Use numbered lists for ordered steps and bullets for the rest. Use a table only to compare items on the same attributes.
 - Cut filler, hedging and restated headings. Never cut a fact that changes what the executor does.
@@ -194,6 +222,6 @@ Rollup statuses: `pending`, `executing`, `waiting`, `failed`, `completed`, `skip
 
 ## Readiness and delivery
 
-Mark the plan ready only when: every requirement maps to a phase and an acceptance check; for a series, every original item is in exactly one plan and plan dependencies are acyclic; phase dependencies are acyclic with prerequisites and shared interfaces explicit; existing facts are evidenced and proposals labeled; the testing decisions cover every phase with observable behavior, each at a named seam; each phase fills every brief field, with one action per instruction, a check and a runner for every acceptance criterion, and every install, migration or version-control command listed under `PARENT ACTIONS`; no blocker hides as an assumption; an executor can understand the whole request from the plan and its accessible artifacts.
+Mark the plan ready only when: every requirement maps to a phase and an acceptance check; for a series, every original item is in exactly one plan and plan dependencies are acyclic; phase dependencies are acyclic with prerequisites and shared interfaces explicit; existing facts are evidenced and proposals labeled; the testing decisions cover every phase with observable behavior, each at a named seam; each phase has its four required fields, with one action per instruction, a check and a runner for every acceptance criterion, and every install, migration or version-control command listed under `PARENT ACTIONS` or the all-phases rules; every behavior an acceptance check or instruction relies on is a line in a contract; no blocker hides as an assumption; `Review focus` lists every decision the user did not state, every assumption and every out-of-scope item; an executor can understand the whole request from the plan and its accessible artifacts.
 
-Summarize the approach, phase order (and plan order), material assumptions and blockers, and saved paths. Planning-only work stops there. For authorized execution continue with `orchestrating-plans`, one plan at a time.
+Open the summary with the `Review focus` items, then give the approach, phase order (and plan order), blockers and saved paths. Planning-only work stops there. For authorized execution continue with `orchestrating-plans`, one plan at a time.
